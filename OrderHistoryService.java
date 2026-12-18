@@ -54,7 +54,7 @@ public class OrderHistoryService {
         if (from >= all.size()) {
             return List.of();
         }
-        int to = Math.min(from + size + 1, all.size());
+        int to = Math.min(from + size, all.size());
         List<OrderView> views = new ArrayList<>();
         for (Order order : all.subList(from, to)) {
             views.add(new OrderView(order.id(), order.date(), db.itemsOf(order.id())));
