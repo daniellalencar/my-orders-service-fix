@@ -56,8 +56,10 @@ public class OrderHistoryService {
         }
         int to = Math.min(from + size + 1, all.size());
         List<OrderView> views = new ArrayList<>();
-        for (Order order : all.subList(from, to)) {
-            views.add(new OrderView(order.id(), order.date(), db.itemsOf(order.id())));
+        List<Order> pageOrders = all.subList(from, to);
+        Map<Long, List<Item>> itemsByOrder = db.itemsOfOrders(pageOrders.stream().map(Order::id).toList());
+        for (Order order : pageOrders) {
+            views.add(new OrderView(order.id(), order.date(), itemsByOrder.getOrDefault(order.id(), List.of())));
         }
         return views;
     }
