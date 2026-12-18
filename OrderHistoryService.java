@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +33,12 @@ public class OrderHistoryService {
     public static final int CACHE_MAX = 1000;
 
     private final Db db;
-    private final Map<Long, Customer> customerCache = new HashMap<>();
+    private final Map<Long, Customer> customerCache = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Long, Customer> eldest) {
+            return size() > CACHE_MAX;
+        }
+    };
 
     public OrderHistoryService(Db db) {
         this.db = db;
